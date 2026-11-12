@@ -1,0 +1,27 @@
+<div class="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-6 text-sm text-gray-400">
+  <div data-os-req="macos">
+    <div class="flex items-center gap-2 text-white mb-3"><iconify-icon icon="simple-icons:apple" width="16"></iconify-icon> macOS</div>
+    <ul class="space-y-2">
+      <li class="flex gap-3"><span class="text-accent-light">✓</span> macOS 10.15 (Catalina) or later</li>
+      <li class="flex gap-3"><span class="text-accent-light">✓</span> Apple Silicon recommended, for Metal GPU acceleration</li>
+      <li class="flex gap-3"><span class="text-accent-light">✓</span> Intel Macs work too</li>
+    </ul>
+  </div>
+  <div data-os-req="windows">
+    <div class="flex items-center gap-2 text-white mb-3"><iconify-icon icon="simple-icons:windows" width="15"></iconify-icon> Windows</div>
+    <ul class="space-y-2">
+      <li class="flex gap-3"><span class="text-accent-light">✓</span> Windows 10 or 11 (x64)</li>
+      <li class="flex gap-3"><span class="text-accent-light">✓</span> A Vulkan-capable GPU driver (NVIDIA, AMD or Intel) for GPU acceleration</li>
+      <li class="flex gap-3"><span class="text-accent-light">✓</span> Without one, models run on the CPU</li>
+    </ul>
+  </div>
+  <div data-os-req="linux">
+    <div class="flex items-center gap-2 text-white mb-3"><iconify-icon icon="simple-icons:linux" width="16"></iconify-icon> Linux</div>
+    <ul class="space-y-2">
+      <li class="flex gap-3"><span class="text-accent-light">✓</span> x64 with glibc 2.35 or newer (Ubuntu 22.04, Debian 12)</li>
+      <li class="flex gap-3"><span class="text-accent-light">✓</span> WebKitGTK 4.1</li>
+      <li class="flex gap-3"><span class="text-accent-light">✓</span> A Vulkan-capable GPU driver for GPU acceleration</li>
+    </ul>
+  </div>
+</div>
+<p class="text-xs text-gray-500 mt-6 pt-5 border-t border-white/5">8 GB of RAM is a comfortable minimum for 7B models. The fit advisor tells you how any model fits before you load it.</p>

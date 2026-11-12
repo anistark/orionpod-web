@@ -1,0 +1,138 @@
+{%- set nextBadge %}{% if next.pending %}<span class="next-badge">Next release</span>{% endif %}{% endset -%}
+<section id="inspector" class="py-32 px-6 lg:px-16 xl:px-28 2xl:px-40">
+  <div class="w-full">
+    <div class="text-center mb-16">
+      <span class="eyebrow fade-in"><iconify-icon icon="lucide:scan-search" width="12"></iconify-icon> Request inspector</span>
+      <h2 class="text-3xl md:text-4xl font-bold mt-5 mb-4 fade-in stagger-1">See what the model actually saw</h2>
+      <p class="text-gray-400 max-w-2xl mx-auto fade-in stagger-2">
+        Every request an instance serves is on record, with its timings, tokens and cache hits. Open one to read the prompt exactly as the model got it, and how sure it was of every token.
+      </p>
+    </div>
+
+    <div class="glass spot rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] fade-in stagger-3">
+
+      {# Request list #}
+      <div class="border-b lg:border-b-0 lg:border-r border-white/5 py-4">
+        <div class="flex items-center justify-between px-4 pb-3 font-mono text-[11px]">
+          <span class="text-gray-300">Requests <span class="text-gray-600">· qwen3-coder :8420</span></span>
+          <span class="flex items-center gap-2 text-gray-500"><span class="live-dot"></span> recording</span>
+        </div>
+        <div class="req-row req-head"><span>ID</span><span>ROUTE</span><span>CODE</span><span>TIME</span><span>TOK/S</span></div>
+        {%- set requests = [
+          { id: 12, route: "/v1/messages", time: "2.31 s", tps: "40.8", hint: true, selected: true },
+          { id: 11, route: "/v1/messages", time: "1.12 s", tps: "41.6" },
+          { id: 10, route: "/v1/chat/completions", time: "0.48 s", tps: "42.3" },
+          { id: 9, route: "/v1/responses", time: "3.90 s", tps: "39.7" },
+          { id: 8, route: "/v1/chat/completions", time: "0.91 s", tps: "41.1" }
+        ] -%}
+        {%- for r in requests %}
+        <div class="req-row" aria-selected="{{ 'true' if r.selected else 'false' }}">
+          <span class="text-gray-500">{{ r.id }}</span>
+          <span class="route">{{ r.route }}{% if r.hint %} <iconify-icon icon="lucide:lightbulb" width="11" class="text-amber-400 align-middle"></iconify-icon>{% endif %}</span>
+          <span class="text-emerald-400">200</span>
+          <span>{{ r.time }}</span>
+          <span>{{ r.tps }}</span>
+        </div>
+        {%- endfor %}
+        <div class="px-4 pt-4 font-mono text-[10px] text-gray-600">Kept in memory on your machine. Also <span class="text-gray-400">orionpod requests 8420</span></div>
+      </div>
+
+      {# Request detail #}
+      <div class="p-4 md:p-6 relative" data-tabs>
+        <div class="flex flex-wrap items-center gap-x-1 gap-y-2 mb-5" role="tablist" aria-label="Request detail">
+          <button class="tab-btn" role="tab" data-tab="output" aria-selected="true">Output</button>
+          <button class="tab-btn" role="tab" data-tab="prompt" aria-selected="false">Prompt</button>
+          <button class="tab-btn" role="tab" data-tab="hints" aria-selected="false">Hints <span class="text-amber-400">1</span></button>
+          <span class="ml-auto">{{ nextBadge | safe }}</span>
+        </div>
+
+        <div data-panel="output" class="relative min-h-[15rem]">
+          <div class="panel-label mb-3">Token probabilities · hover a token</div>
+          <div class="font-mono text-[15px] leading-loose text-gray-100 whitespace-pre-wrap" id="tokens">
+            {%- set tokens = [
+              { t: "The", c: "hi", alts: [["The", 97], ["Australia", 2], ["It", 1]] },
+              { t: " capital", c: "hi", alts: [[" capital", 99], [" city", 1]] },
+              { t: " of", c: "hi", alts: [[" of", 100]] },
+              { t: " Australia", c: "hi", alts: [[" Australia", 99], [" the", 1]] },
+              { t: " is", c: "hi", alts: [[" is", 98], [",", 1]] },
+              { t: " Canberra", c: "mid", alts: [[" Canberra", 58], [" Sydney", 34], [" Melbourne", 6]] },
+              { t: ",", c: "mid", alts: [[",", 71], [".", 26], [" —", 2]] },
+              { t: " not", c: "lo", alts: [[" not", 44], [" a", 21], [" which", 17]] },
+              { t: " Sydney", c: "hi", alts: [[" Sydney", 93], [" Melbourne", 6]] },
+              { t: ".", c: "hi", alts: [[".", 98], ["!", 1]] }
+            ] -%}
+            {%- for tok in tokens -%}
+            <span class="tok" tabindex="0" data-c="{{ tok.c }}" data-alts="{{ tok.alts | dump }}">{{ tok.t }}</span>
+            {%- endfor -%}
+          </div>
+          <div class="flex flex-wrap gap-x-5 gap-y-1.5 mt-5 font-mono text-[10px] text-gray-500">
+            <span>perplexity <span class="text-gray-300">1.24</span></span>
+            <span>least certain <span class="text-red-300">" not"</span> 44%</span>
+            <span>stopped by <span class="text-gray-300">end of sequence</span></span>
+          </div>
+          <div class="flex items-center gap-3 mt-4 font-mono text-[10px] text-gray-500">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-400/30"></span> sure</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400/40"></span> less sure</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-red-400/50"></span> a coin toss</span>
+          </div>
+          <div class="tok-tip" id="tok-tip" role="tooltip"></div>
+        </div>
+
+        <div data-panel="prompt" hidden>
+          <div class="panel-label mb-3">Rendered by the model's chat template</div>
+          <pre class="font-mono text-xs leading-relaxed text-gray-300 whitespace-pre-wrap m-0"><span class="special">&lt;|im_start|&gt;</span>system
+You are a concise assistant. Today is Thu 12 Nov.<span class="special">&lt;|im_end|&gt;</span>
+<span class="special">&lt;|im_start|&gt;</span>user
+What is the capital of Australia?<span class="special">&lt;|im_end|&gt;</span>
+<span class="special">&lt;|im_start|&gt;</span>assistant
+</pre>
+          <div class="flex flex-wrap gap-x-5 gap-y-1.5 mt-5 font-mono text-[10px] text-gray-500">
+            <span><span class="text-gray-300">31</span> tokens</span>
+            <span><span class="special">special tokens</span> highlighted</span>
+            <span>view as tokens, with ids</span>
+          </div>
+        </div>
+
+        <div data-panel="hints" hidden>
+          <div class="rounded-xl border border-amber-500/25 bg-amber-500/[0.07] p-4">
+            <div class="flex items-center gap-2 text-sm text-amber-300 mb-2">
+              <iconify-icon icon="lucide:lightbulb" width="15"></iconify-icon> The prompt cache missed
+            </div>
+            <p class="text-gray-400 text-xs leading-relaxed mb-3">
+              This request continues the last turn, but something early in the prompt changed, so 1,912 tokens were read again.
+            </p>
+            <div class="font-mono text-xs text-gray-300 leading-loose">
+              Today is <span class="diff-del">Wed 11 Nov</span> <span class="diff-add">Thu 12 Nov</span>.
+            </div>
+          </div>
+          <p class="text-gray-500 text-xs leading-relaxed mt-4">
+            Hints also catch a tool call the parser didn't recognise, reasoning that never closed and a prompt that was cut to fit.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-5">
+      <div class="tile fade-in stagger-1">
+        <iconify-icon icon="lucide:list-filter" width="20" class="text-accent-light"></iconify-icon>
+        <h3 class="text-sm font-semibold mt-3 mb-1.5">Every request, on record</h3>
+        <p class="text-gray-400 text-xs leading-relaxed">Route, status, duration, first-token time, tokens, speed, cache hits and bodies. Search, filter and sort them.</p>
+      </div>
+      <div class="tile fade-in stagger-2">
+        <iconify-icon icon="lucide:chart-no-axes-combined" width="20" class="text-cyan-400"></iconify-icon>
+        <h3 class="text-sm font-semibold mt-3 mb-1.5">Metrics and traces</h3>
+        <p class="text-gray-400 text-xs leading-relaxed">Prometheus <code>/metrics</code> on every instance, shown as searchable cards in the app, and optional OpenTelemetry traces.</p>
+      </div>
+      <div class="tile fade-in stagger-3">
+        <iconify-icon icon="lucide:scroll-text" width="20" class="text-emerald-400"></iconify-icon>
+        <h3 class="text-sm font-semibold mt-3 mb-1.5">Logs you can read</h3>
+        <p class="text-gray-400 text-xs leading-relaxed">Live instance and engine logs, colour-coded by level and source, with search, filters and sorting.</p>
+      </div>
+      <div class="tile fade-in stagger-4">
+        <iconify-icon icon="lucide:repeat-2" width="20" class="text-amber-400"></iconify-icon>
+        <h3 class="text-sm font-semibold mt-3 mb-1.5">Replay and compare {{ nextBadge | safe }}</h3>
+        <p class="text-gray-400 text-xs leading-relaxed">Send a request again, to this instance or another model, and see both side by side. Save real traffic as a session to replay later.</p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,73 +1,77 @@
 # OrionPod
 
-> A lightweight desktop runtime for running AI models locally. No cloud. No heavy infra. Just your machine.
+> A lightweight desktop app and command line for running AI models locally. No cloud. No account. Just your machine.
 
-OrionPod is a free, open-source macOS application that lets you run large language models (LLMs) entirely on your local machine. It is built with Rust and Metal for maximum performance and minimal resource usage. Your data never leaves your device.
+OrionPod is a free desktop application for macOS, Windows and Linux that runs large language models (LLMs) entirely on your own machine. Each model runs as its own local server ("instance") that speaks the OpenAI and Anthropic APIs, so the built-in chat, coding agents and your own code can all use it. It is built with Rust and Tauri on top of llama.cpp.
 
 ## Key Facts
 
 - **Website**: https://orionpod.com
-- **Platform**: macOS 10.15 (Catalina) or later
-- **App Size**: ~30 MB (17x smaller than LM Studio)
-- **Built With**: Rust + Metal (native GPU acceleration)
-- **Price**: Free and open source
-- **Privacy**: 100% local — no telemetry, no analytics, no cloud calls, no API keys
+- **Platforms**: macOS 10.15 or later (Apple Silicon and Intel), Windows 10/11 (x64), Linux (x64)
+- **Built With**: Rust, Tauri, upstream llama.cpp (`llama-server`), optional MLX engine on Apple Silicon
+- **Price**: Free. The app is proprietary; its agent engine, orion-core, is open source (MIT)
+- **Privacy**: No account, no telemetry, no analytics. A network ledger lists every outbound connection the app makes
 - **Creator**: Anirudha (Ani) — https://x.com/orion_pod
 
 ## Features
 
 ### Run AI Models Locally
-OrionPod runs GGUF-format models directly on your hardware with no internet connection required. It supports models from Mistral, DeepSeek, Qwen, Kimi, Llama, Gemma, and many more.
+OrionPod runs GGUF-format models with a bundled llama.cpp engine, using each model's own chat template, and MLX models on Apple Silicon with the optional MLX engine. GPU acceleration uses Metal on macOS and Vulkan on Windows and Linux (NVIDIA, AMD and Intel).
 
-### Built-in HuggingFace Integration
-Browse, search, and download GGUF models from HuggingFace directly inside the app. OrionPod automatically filters out models that aren't compatible with your system, so you only see what actually runs on your hardware.
+### Instances and the Gateway
+Every model runs as its own instance on its own port (8420, 8421, ...). Instances can be started from the app or from a terminal, and the Instances page lists all of them with health, uptime, requests, speed, memory and logs. A gateway on port 8400 serves every model on one port: it routes each request by its model, starts an instance on demand and stops idle ones. Instances can keep serving after the app is closed.
 
-### GPU Accelerated
-Auto-detects Metal on Apple Silicon (M1/M2/M3/M4) and CUDA on NVIDIA for native GPU inference. Delivers fast token generation speeds.
+### Command Line Tool
+The `orionpod` command ships with the app:
 
-### Completely Private
-100% local execution. No cloud dependencies, no telemetry, no analytics, no API keys required. Your prompts and model outputs never leave your device.
+- `orionpod pull <owner/repo>` downloads a model from Hugging Face
+- `orionpod import` links models that LM Studio, Ollama, Jan, GPT4All, llama.cpp or the Hugging Face cache already downloaded, without copying them
+- `orionpod run <model>` chats in the terminal
+- `orionpod serve --model <model>` starts an instance
+- `orionpod gateway` serves every model on port 8400
+- `orionpod launch claude|codex|opencode` runs a coding agent on a local model
+- `orionpod ps` and `orionpod stop` list and stop instances
+- `orionpod fit`, `orionpod bench` and `orionpod check` show how a model fits the machine, how fast it runs and whether it is ready for agent work
+- `orionpod doctor` checks the engine, GPUs and setup
 
-### Lightweight and Fast
-~30 MB app size. Starts in under 2 seconds. Uses less than 50 MB RAM when idle. No Electron shell, no Python runtime — just native Rust + Metal.
+### OpenAI- and Anthropic-compatible API
+Each instance serves `/v1/chat/completions`, `/v1/completions`, `/v1/responses`, `/v1/messages`, `/v1/embeddings`, `/v1/rerank`, `/v1/models` and Prometheus `/metrics`, with tool calling, JSON-schema output, vision input, streaming and parallel requests. Claude Code, Codex and OpenCode run against a local model.
 
-### Real-time Observability
-Monitor tokens per second, memory usage, latency, and GPU utilization as your model runs. Live metrics help you optimize performance and choose the right model for your hardware.
+### Observability
+A request inspector records every request an instance served: route, status, duration, first-token time, tokens, speed, cache hits and bodies. Instances also expose Prometheus metrics, optional OpenTelemetry traces and colour-coded live logs, and the app has a live dashboard for tokens per second, latency, memory and GPU.
+
+### Models
+A built-in Hugging Face browser searches and downloads models, including split files and vision projectors. A fit advisor explains whether a model fits the machine's GPU and memory and suggests settings. Engine controls include context length, KV-cache precision, flash attention, speculative decoding, MoE expert offload and GPU layers.
+
+### Chat and Agent Tools
+Streaming chat with saved conversations, collapsible reasoning for thinking models, built-in tools, tools from MCP servers (with approval before they run), and plugins and skills from a marketplace.
+
+### Private by Design
+Models run locally. There is no account and no telemetry. OrionPod only connects to the internet for things the user asks for, such as downloading a model or checking for an update (which can be turned off), and a network ledger shows every outbound connection.
 
 ## System Requirements
 
-- macOS 10.15 (Catalina) or later
-- Apple Silicon (M1/M2/M3/M4) recommended for Metal GPU acceleration
-- Intel Macs also supported
+- macOS 10.15 (Catalina) or later; Apple Silicon recommended for Metal GPU acceleration, Intel Macs also supported
+- Windows 10 or 11 (x64)
+- Linux (x64) with glibc 2.35 or newer (Ubuntu 22.04, Debian 12) and WebKitGTK 4.1
+- GPU acceleration on Windows and Linux needs a Vulkan-capable GPU driver; without one, models run on the CPU
 - 8 GB RAM minimum for 7B parameter models; larger models need more
-
-## Supported Models
-
-OrionPod supports any GGUF-format model. Popular tested models include:
-
-| Model | Size (Q4_K_M) | Status |
-|-------|---------------|--------|
-| Mistral-7B | 4.1 GB | Compatible |
-| Qwen-2.5-7B | 4.7 GB | Compatible |
-| Kimi-VL-A3B | 2.0 GB | Compatible |
-| DeepSeek-R1-14B | 8.5 GB | Risky (needs more RAM) |
-| Gemma-3-12B | 7.3 GB | Risky (needs more RAM) |
-| Llama-3.3-70B | 42 GB | Not Compatible (too large for most hardware) |
 
 ## How to Install
 
-1. Download the DMG from the website
-2. Open the DMG and drag OrionPod to Applications
-3. On first launch, macOS may block it (it's not yet signed with an Apple Developer certificate)
-4. Right-click OrionPod.app → click Open → click Open in the dialog (only needed once)
-5. Alternatively: System Settings → Privacy & Security → Open Anyway
+1. Download OrionPod for your OS from https://orionpod.com/download/
+2. macOS: open the DMG and drag OrionPod to Applications. On first launch macOS may block it (it is not yet signed with an Apple Developer certificate): right-click OrionPod.app → Open → Open, or System Settings → Privacy & Security → Open Anyway
+3. Windows: run the installer. Linux: use the AppImage, `.deb` or `.rpm`
+4. Optional: Instances → Install command line tool puts `orionpod` on your PATH
 
 ## Links
 
 - Homepage: https://orionpod.com
-- Download: https://orionpod.com/#download
+- Download: https://orionpod.com/download/
 - Features: https://orionpod.com/#features
+- Developers (instances, command line, API, request inspector): https://orionpod.com/developers/
 - FAQ: https://orionpod.com/#faq
+- orion-core (open-source agent harness): https://github.com/anistark/orion-core
 - Privacy Policy: https://orionpod.com/privacy/
 - Terms of Use: https://orionpod.com/terms/
 - Twitter/X: https://x.com/orion_pod

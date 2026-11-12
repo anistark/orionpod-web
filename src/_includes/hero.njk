@@ -4,14 +4,14 @@
     <div class="absolute top-1/4 left-1/4 w-[300px] h-[300px] rounded-full bg-blue-500/5 blur-[80px]"></div>
   </div>
 
-  <div class="text-center px-6 lg:px-16 xl:px-28 2xl:px-40 relative z-10">
+  <div class="text-center px-6 lg:px-16 xl:px-28 2xl:px-40 pt-28 pb-16 relative z-10">
     <div class="relative inline-block mb-8 fade-in">
       <div class="absolute inset-0 rounded-full bg-accent/20 animate-pulse-ring"></div>
       <img src="/assets/logo.png" alt="OrionPod" class="w-24 h-24 rounded-full animate-float glow" />
     </div>
 
     <div class="flex justify-center mb-3 fade-in stagger-1">
-      <span class="alpha-banner">🚀 Alpha — Early Access</span>
+      <a href="/download/" class="alpha-banner hover:border-accent-light/60 transition-colors">🚀 Early Access · v{{ latestRelease.version }}</a>
     </div>
 
     <h1 class="text-5xl md:text-7xl font-bold mb-6 fade-in stagger-1">
@@ -22,16 +22,28 @@
       Run AI Locally
     </p>
 
-    <p class="text-base text-gray-500 max-w-xl mx-auto mb-10 fade-in stagger-3">
-      No cloud dependencies.<br />No heavy infrastructure.<br />Just your machine.
+    <p class="text-base text-gray-500 max-w-3xl mx-auto mb-10 fade-in stagger-3">
+      A desktop app and a command line for local models.<br />No cloud. No account. Just your machine.
     </p>
 
-    <div class="flex items-center justify-center gap-4 fade-in stagger-4">
-      <a href="{{ latestRelease.assets[0].url }}"
-        class="px-8 py-3 bg-accent hover:bg-accent-light text-white font-medium rounded-full transition-all hover:scale-105 glow"
-        onclick="gtag('event', 'download_dmg', { event_category: 'download', event_label: 'DMG_hero' });">
-        Download for macOS
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 fade-in stagger-4">
+      <a href="{{ downloads.macos.url }}"
+        data-os-download
+        class="px-8 py-3 bg-accent hover:bg-accent-light text-white font-medium rounded-full transition-all hover:scale-105 glow whitespace-nowrap"
+        onclick="gtag('event', 'download_hero', { event_category: 'download', event_label: this.dataset.os || 'macos' });">
+        <span data-os-label>Download for macOS</span>
+      </a>
+      <a href="/developers/" class="hero-cmd" aria-label="See the developer tools">
+        <span class="text-accent-light">$</span>
+        <span><span data-typed='["orionpod serve --model qwen3-coder","orionpod launch claude","orionpod run llama-3.2-1b","orionpod gateway","orionpod ps"]'>orionpod serve --model qwen3-coder</span><span class="caret"></span></span>
       </a>
     </div>
+
+    <a href="/download/" class="inline-flex items-center gap-3 mt-8 text-xs text-gray-500 hover:text-gray-300 transition-colors fade-in stagger-5">
+      <iconify-icon icon="simple-icons:apple" width="14"></iconify-icon>
+      <iconify-icon icon="simple-icons:windows" width="13"></iconify-icon>
+      <iconify-icon icon="simple-icons:linux" width="14"></iconify-icon>
+      <span>macOS · Windows · Linux</span>
+    </a>
   </div>
 </section>

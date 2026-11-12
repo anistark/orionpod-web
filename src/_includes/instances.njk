@@ -1,0 +1,115 @@
+<section id="instances" class="py-32 px-6 lg:px-16 xl:px-28 2xl:px-40">
+  <div class="w-full">
+    <div class="text-center mb-16">
+      <span class="eyebrow fade-in"><iconify-icon icon="lucide:server" width="12"></iconify-icon> Instances</span>
+      <h2 class="text-3xl md:text-4xl font-bold mt-5 mb-4 fade-in stagger-1">One model, one port. As many as fit.</h2>
+      <p class="text-gray-400 max-w-2xl mx-auto fade-in stagger-2">
+        Every model runs as its own server. Start instances from the app or a terminal, put them all behind one gateway, and watch each one work.
+      </p>
+    </div>
+
+    {# Live demo: clients → gateway → instances #}
+    <div class="glass spot rounded-2xl p-5 md:p-10 fade-in stagger-3" id="flow-demo">
+      <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 mb-8 font-mono text-[11px] text-gray-500">
+        <span class="flex items-center gap-2"><span class="live-dot"></span> Live demo</span>
+        <span>Click a client to send a request. Stop an instance and the gateway starts it again when it's needed.</span>
+      </div>
+
+      <div class="flow" id="flow">
+        <svg class="flow-wires" aria-hidden="true"></svg>
+
+        <div class="flow-col flow-clients">
+          <div class="panel-label hidden md:block">Clients</div>
+          <button class="flow-client" data-client data-model="qwen3-coder" data-route="/v1/messages">
+            <iconify-icon icon="lucide:bot" width="16" class="text-accent-light shrink-0"></iconify-icon>
+            <span>Claude Code<small>/v1/messages</small></span>
+          </button>
+          <button class="flow-client" data-client data-model="qwen3-coder" data-route="/v1/responses">
+            <iconify-icon icon="lucide:code" width="16" class="text-accent-light shrink-0"></iconify-icon>
+            <span>Codex<small>/v1/responses</small></span>
+          </button>
+          <button class="flow-client" data-client data-model="llama-3.2-1b" data-route="/v1/chat/completions">
+            <iconify-icon icon="lucide:terminal" width="16" class="text-accent-light shrink-0"></iconify-icon>
+            <span>curl<small>/v1/chat/completions</small></span>
+          </button>
+          <button class="flow-client" data-client data-model="nomic-embed" data-route="/v1/embeddings">
+            <iconify-icon icon="lucide:app-window" width="16" class="text-accent-light shrink-0"></iconify-icon>
+            <span>Your app<small>/v1/embeddings</small></span>
+          </button>
+        </div>
+
+        <div class="flow-col">
+          <div class="flow-gw" id="flow-gw">
+            <iconify-icon icon="lucide:waypoints" width="22" class="text-[#63d6cb]"></iconify-icon>
+            <span class="text-xs text-white mt-1">Gateway</span>
+            <span class="text-[11px] text-[#63d6cb]">:8400</span>
+            <span class="text-[9px] text-gray-500 mt-1">routes by model</span>
+          </div>
+        </div>
+
+        <div class="flow-col flow-instances">
+          <div class="panel-label hidden md:block">Instances</div>
+          {%- set instances = [
+            { model: "qwen3-coder", port: 8420, origin: "terminal", requests: 318, tps: 41.2, memory: "~18.4 GB", uptime: 8053 },
+            { model: "llama-3.2-1b", port: 8421, origin: "app", requests: 42, tps: 96.5, memory: "~1.3 GB", uptime: 2292 },
+            { model: "nomic-embed", port: 8422, origin: "gateway", requests: 127, tps: 0, memory: "~312 MB", uptime: 611 }
+          ] -%}
+          {%- for i in instances %}
+          <div class="inst" data-inst data-model="{{ i.model }}" data-port="{{ i.port }}" data-state="idle" data-tps="{{ i.tps }}" data-requests="{{ i.requests }}" data-uptime="{{ i.uptime }}">
+            <div class="inst-head flex items-center gap-2.5">
+              <span class="inst-dot"></span>
+              <span class="text-[13px] text-white truncate">{{ i.model }}</span>
+              <span class="text-[11px] text-accent-light">:{{ i.port }}</span>
+              <span class="ml-auto text-[10px] text-gray-500 truncate" data-inst-state>idle · {{ i.origin }}</span>
+              <button class="inst-btn" data-inst-toggle aria-label="Stop {{ i.model }}" title="Stop">
+                <iconify-icon icon="lucide:square" width="11"></iconify-icon>
+              </button>
+            </div>
+            <div class="inst-stats">
+              <div><span>REQUESTS</span><b class="font-normal" data-inst-requests>{{ i.requests }}</b></div>
+              <div><span>TOK/S</span><b class="font-normal" data-inst-tps>{{ i.tps if i.tps else "-" }}</b></div>
+              <div><span>MEMORY</span>{{ i.memory }}</div>
+              <div><span>UPTIME</span><b class="font-normal" data-inst-uptime>-</b></div>
+            </div>
+          </div>
+          {%- endfor %}
+        </div>
+      </div>
+
+      <div class="flow-log" id="flow-log" aria-hidden="true"></div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-5">
+      <div class="tile fade-in stagger-1">
+        <iconify-icon icon="lucide:layout-list" width="20" class="text-accent-light"></iconify-icon>
+        <h3 class="text-sm font-semibold mt-3 mb-1.5">One list for everything</h3>
+        <p class="text-gray-400 text-xs leading-relaxed">The Instances page shows every running model server, whether the app or a terminal started it: health, port, uptime, requests, speed, memory and logs.</p>
+      </div>
+      <div class="tile fade-in stagger-2">
+        <iconify-icon icon="lucide:waypoints" width="20" class="text-[#63d6cb]"></iconify-icon>
+        <h3 class="text-sm font-semibold mt-3 mb-1.5">One port for every model</h3>
+        <p class="text-gray-400 text-xs leading-relaxed">The gateway on <code>:8400</code> routes each request by its model, starts an instance when one is needed and stops idle ones.</p>
+      </div>
+      <div class="tile fade-in stagger-3">
+        <iconify-icon icon="lucide:power" width="20" class="text-emerald-400"></iconify-icon>
+        <h3 class="text-sm font-semibold mt-3 mb-1.5">Keeps serving</h3>
+        <p class="text-gray-400 text-xs leading-relaxed">Quit the app and choose whether instances stop or keep serving. An engine that crashes is restarted on its own.</p>
+      </div>
+      <div class="tile fade-in stagger-4">
+        <iconify-icon icon="lucide:wifi" width="20" class="text-amber-400"></iconify-icon>
+        <h3 class="text-sm font-semibold mt-3 mb-1.5">On your network</h3>
+        <p class="text-gray-400 text-xs leading-relaxed">Share an instance with other devices: it announces itself over the LAN, needs an API key and can serve HTTPS. No account involved.</p>
+      </div>
+      <div class="tile fade-in stagger-5">
+        <iconify-icon icon="lucide:sliders-horizontal" width="20" class="text-accent-light"></iconify-icon>
+        <h3 class="text-sm font-semibold mt-3 mb-1.5">Tune the engine</h3>
+        <p class="text-gray-400 text-xs leading-relaxed">Context length, KV-cache precision, flash attention, speculative decoding, MoE offload and GPU layers, per instance, per model or as defaults.</p>
+      </div>
+      <div class="tile fade-in stagger-6">
+        <iconify-icon icon="lucide:layers" width="20" class="text-cyan-400"></iconify-icon>
+        <h3 class="text-sm font-semibold mt-3 mb-1.5">Several requests at once</h3>
+        <p class="text-gray-400 text-xs leading-relaxed">An instance serves requests in parallel and reuses the cached prompt across turns, so agents and other clients don't queue behind each other.</p>
+      </div>
+    </div>
+  </div>
+</section>

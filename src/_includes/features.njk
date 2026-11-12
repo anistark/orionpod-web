@@ -20,7 +20,7 @@
               <div class="flex flex-col gap-1 text-[10px] font-mono">
                 <div class="flex items-center gap-2 text-gray-500"><iconify-icon icon="lucide:wifi-off" width="12" class="text-accent/60"></iconify-icon> No internet needed</div>
                 <div class="flex items-center gap-2 text-gray-500"><iconify-icon icon="lucide:cloud-off" width="12" class="text-accent/60"></iconify-icon> No cloud dependency</div>
-                <div class="flex items-center gap-2 text-gray-500"><iconify-icon icon="lucide:user" width="12" class="text-accent/60"></iconify-icon> Yours, forever</div>
+                <div class="flex items-center gap-2 text-gray-500"><iconify-icon icon="lucide:user-x" width="12" class="text-accent/60"></iconify-icon> No account</div>
               </div>
             </div>
           </div>
@@ -28,77 +28,62 @@
         <div class="bento-content">
           <h3 class="text-lg font-semibold mb-1"><iconify-icon icon="lucide:brain-circuit" width="18" class="text-accent inline-block align-text-bottom mr-1"></iconify-icon> Your Personal AI</h3>
           <p class="text-gray-400 text-sm leading-relaxed">
-            AI that lives on your machine and works for you. Offline, uncensored, and always available. No subscriptions, no rate limits, no one watching. Just your own intelligence, running locally.
+            AI that lives on your machine and works for you. Offline and always available, in a chat window, a terminal or behind an API for your other tools. No subscriptions, no rate limits, no one watching.
           </p>
         </div>
       </div>
 
-      <!-- Low Memory — tall card -->
+      <!-- Lightweight — tall card -->
       <div class="bento-card bento-tall fade-in stagger-2">
-        <div class="bento-illustration h-56">
+        <div class="bento-illustration is-tall">
           <div class="relative w-full h-full flex flex-col items-center justify-center gap-3 overflow-hidden px-6">
             <div class="absolute w-24 h-24 rounded-full bg-blue-500/10 blur-[30px]"></div>
-            <div class="w-full space-y-3 relative">
-              <div class="flex items-center gap-3">
-                <span class="text-[10px] font-mono text-gray-500 w-16 text-right shrink-0">LM Studio</span>
-                <div class="flex-1 h-4 rounded-full bg-white/5 overflow-hidden">
-                  <div class="h-full rounded-full bg-gradient-to-r from-red-500/60 to-red-400/30" style="width:100%"></div>
-                </div>
-                <span class="text-[10px] font-mono text-red-400/70 w-12 shrink-0">500+ MB</span>
+            <div class="w-full space-y-2.5 relative">
+              {%- for item in downloads.sizes %}
+              <div class="glass rounded-xl px-4 py-2.5 flex items-center justify-between font-mono">
+                <span class="flex items-center gap-2.5 text-[11px] text-gray-400">
+                  <iconify-icon icon="simple-icons:{{ 'apple' if item.label == 'macOS' else item.label | lower }}" width="14" class="text-gray-300"></iconify-icon>
+                  {{ item.label }} <span class="text-gray-600">{{ item.format }}</span>
+                </span>
+                <span class="text-sm text-emerald-400">{{ item.size }}</span>
               </div>
-              <div class="flex items-center gap-3">
-                <span class="text-[10px] font-mono text-gray-500 w-16 text-right shrink-0">Ollama</span>
-                <div class="flex-1 h-4 rounded-full bg-white/5 overflow-hidden">
-                  <div class="h-full rounded-full bg-gradient-to-r from-amber-500/60 to-amber-400/30" style="width:19%"></div>
-                </div>
-                <span class="text-[10px] font-mono text-amber-400/70 w-14 shrink-0">~100 MB</span>
-              </div>
-              <div class="flex items-center gap-3">
-                <span class="text-[10px] font-mono text-white/70 w-16 text-right shrink-0">OrionPod</span>
-                <div class="flex-1 h-4 rounded-full bg-white/5 overflow-hidden">
-                  <div class="h-full rounded-full bg-gradient-to-r from-emerald-500/70 to-emerald-400/40 glow" style="width:6%"></div>
-                </div>
-                <span class="text-[10px] font-mono text-emerald-400 w-14 shrink-0">~30 MB</span>
-              </div>
+              {%- endfor %}
             </div>
-            <div class="text-[10px] text-gray-600 font-mono">App Size</div>
+            <div class="text-[10px] text-gray-600 font-mono">Download size · v{{ latestRelease.version }}</div>
           </div>
         </div>
         <div class="bento-content">
           <h3 class="text-lg font-semibold mb-2"><iconify-icon icon="lucide:box" width="18" class="text-blue-400 inline-block align-text-bottom mr-1"></iconify-icon> Lightweight</h3>
           <p class="text-gray-400 text-sm leading-relaxed mb-3">
-            17x smaller than LM Studio. No bloated Electron shell, no Python runtime, just native Rust + Metal.
+            The app, the command line and the llama.cpp engine in one small download. Nothing else to install.
           </p>
-          <p class="text-gray-500 text-xs leading-relaxed mb-3">
-            Built from the ground up in Rust, the same language powering Firefox, Cloudflare, and Deno. Zero garbage collection overhead, minimal runtime, and direct Metal GPU bindings mean OrionPod stays fast and lean even under heavy inference loads.
+          <p class="text-gray-500 text-xs leading-relaxed mb-5">
+            Native Rust and Tauri, with no Electron shell and no Python runtime. Each model runs in its own engine process, so a crash never takes the app down, and the engine restarts on its own.
           </p>
-          <p class="text-xs text-gray-500 mb-5">
-            Starts in under 2 seconds. Uses &lt;50 MB RAM idle.
-          </p>
-          <a href="{{ latestRelease.assets[0].url }}"
+          <a href="/download/"
             class="inline-flex items-center gap-2 text-sm px-5 py-2 bg-accent/20 border border-accent/30 text-accent-light hover:bg-accent/30 hover:border-accent/50 rounded-full transition-all hover:scale-105">
             Try it out <iconify-icon icon="lucide:arrow-right" width="14"></iconify-icon>
           </a>
         </div>
       </div>
 
-      <!-- Completely Private -->
+      <!-- Private, and checkable -->
       <div class="bento-card fade-in stagger-3">
         <div class="bento-illustration">
-          <div class="relative w-full h-full flex items-center justify-center overflow-hidden">
+          <div class="relative w-full h-full flex items-center justify-center overflow-hidden px-5">
             <div class="absolute w-20 h-20 rounded-full bg-emerald-500/10 blur-[30px]"></div>
-            <div class="relative">
-              <div class="w-16 h-16 rounded-xl border-2 border-emerald-500/30 flex items-center justify-center bg-emerald-500/5">
-                <iconify-icon icon="lucide:shield-check" width="28" class="text-emerald-400/60"></iconify-icon>
-              </div>
-              <div class="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-emerald-400 animate-pulse"></div>
+            <div class="relative w-full max-w-[16rem] font-mono text-[10px] space-y-1.5">
+              <div class="flex items-center justify-between text-gray-600 tracking-wider"><span>NETWORK LEDGER</span><iconify-icon icon="lucide:shield-check" width="13" class="text-emerald-400/70"></iconify-icon></div>
+              <div class="glass rounded-md px-2.5 py-1.5 flex justify-between gap-3"><span class="text-gray-300 truncate">huggingface.co</span><span class="text-gray-500 shrink-0">model download</span></div>
+              <div class="glass rounded-md px-2.5 py-1.5 flex justify-between gap-3"><span class="text-gray-300 truncate">orionpod.com</span><span class="text-gray-500 shrink-0">update check</span></div>
+              <div class="flex items-center gap-2 text-emerald-400 pt-0.5"><span class="live-dot"></span> telemetry: none</div>
             </div>
           </div>
         </div>
         <div class="bento-content">
-          <h3 class="text-lg font-semibold mb-1"><iconify-icon icon="lucide:lock" width="18" class="text-emerald-400 inline-block align-text-bottom mr-1"></iconify-icon> Completely Private</h3>
+          <h3 class="text-lg font-semibold mb-1"><iconify-icon icon="lucide:lock" width="18" class="text-emerald-400 inline-block align-text-bottom mr-1"></iconify-icon> Private, and you can check</h3>
           <p class="text-gray-400 text-sm leading-relaxed">
-            100% local. Your data never leaves your machine. No Cloud, No Telemetry, No API keys.
+            No telemetry, no account. A network ledger lists every outbound connection the app makes, so you don't have to take our word for it.
           </p>
         </div>
       </div>
@@ -106,141 +91,185 @@
       <!-- GPU Accelerated -->
       <div class="bento-card fade-in stagger-4">
         <div class="bento-illustration">
-          <div class="relative w-full h-full flex items-center justify-center overflow-hidden">
+          <div class="relative w-full h-full flex flex-col items-center justify-center gap-4 overflow-hidden">
             <div class="absolute w-20 h-20 rounded-full bg-amber-500/10 blur-[30px]"></div>
-            <div class="flex gap-1">
-              {% for i in range(0, 6) %}
-              <div class="w-2 rounded-full bg-gradient-to-t from-amber-500/60 to-amber-300/20 animate-wave" style="height:{{ 12 + (i * 5) % 20 }}px; animation-delay:{{ i * 0.15 }}s"></div>
+            <div class="flex gap-1 items-end h-9">
+              {% for i in range(0, 9) %}
+              <div class="w-2 rounded-full bg-gradient-to-t from-amber-500/60 to-amber-300/20 animate-wave" style="height:{{ 10 + (i * 7) % 18 }}px; animation-delay:{{ i * 0.12 }}s"></div>
               {% endfor %}
+            </div>
+            <div class="flex gap-2 font-mono text-[10px]">
+              <span class="px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-300">Metal</span>
+              <span class="px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-300">Vulkan</span>
+              <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-gray-400">MLX</span>
             </div>
           </div>
         </div>
         <div class="bento-content">
           <h3 class="text-lg font-semibold mb-1"><iconify-icon icon="lucide:zap" width="18" class="text-amber-400 inline-block align-text-bottom mr-1"></iconify-icon> GPU Accelerated</h3>
           <p class="text-gray-400 text-sm leading-relaxed">
-            Auto-detects Metal on Apple Silicon and CUDA on NVIDIA for native GPU inference.
+            Metal on Mac. Vulkan on Windows and Linux, so one build covers NVIDIA, AMD and Intel. MLX models on Apple Silicon.
           </p>
         </div>
       </div>
 
-      <!-- HuggingFace — wide card -->
+      <!-- Models — wide card -->
       <div class="bento-card bento-wide fade-in stagger-5">
         <div class="bento-illustration hf-illustration">
-          <div class="relative w-full h-full flex items-center justify-center gap-4 overflow-hidden py-4">
+          <div class="relative w-full h-full flex flex-col items-center justify-center gap-4 overflow-hidden py-5">
             <div class="absolute w-32 h-32 rounded-full bg-yellow-500/5 blur-[40px]"></div>
             <div class="flex flex-wrap justify-center gap-3 px-5">
-
-              <!-- Mistral-7B — Compatible -->
-              <div class="glass rounded-xl px-4 py-3.5 text-[11px] font-mono text-gray-400 border border-glass-border hover:border-orange-400/40 transition-colors min-w-[120px]">
-                <div class="flex items-center gap-3 mb-2">
-                  <span class="text-orange-400/60 font-semibold">GGUF</span>
-                  <span class="text-[9px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/20 whitespace-nowrap">Compatible</span>
+              {%- set models = [
+                { name: "Mistral-7B", meta: "4.1 GB · Q4_K_M", fit: "Fits well", tone: "emerald", hue: "orange" },
+                { name: "Qwen-2.5-7B", meta: "4.7 GB · Q4_K_M", fit: "Fits well", tone: "emerald", hue: "purple" },
+                { name: "Gemma-3-12B", meta: "7.3 GB · Q4_K_M", fit: "Tight on memory", tone: "amber", hue: "emerald" },
+                { name: "DeepSeek-R1-14B", meta: "8.5 GB · Q4_K_M", fit: "Tight on memory", tone: "amber", hue: "blue" },
+                { name: "Llama-3.3-70B", meta: "42 GB · Q4_K_M", fit: "Too large", tone: "red", hue: "amber" }
+              ] -%}
+              {%- for m in models %}
+              <div class="glass rounded-xl px-4 py-3 text-[11px] font-mono text-gray-400 border border-glass-border hover:border-white/30 hover:-translate-y-0.5 transition-all min-w-[120px]">
+                <div class="flex items-center justify-between gap-3 mb-2">
+                  <span class="{% if m.hue == 'orange' %}text-orange-400/60{% elif m.hue == 'purple' %}text-purple-400/60{% elif m.hue == 'emerald' %}text-emerald-400/60{% elif m.hue == 'blue' %}text-blue-400/60{% else %}text-amber-400/60{% endif %} font-semibold">GGUF</span>
+                  <span class="text-[9px] px-2 py-0.5 rounded-full whitespace-nowrap border {% if m.tone == 'emerald' %}bg-emerald-500/15 text-emerald-400 border-emerald-500/20{% elif m.tone == 'amber' %}bg-amber-500/15 text-amber-400 border-amber-500/20{% else %}bg-red-500/15 text-red-400 border-red-500/20{% endif %}">{{ m.fit }}</span>
                 </div>
-                <div class="text-white/70 font-medium mb-1.5">Mistral-7B</div>
-                <div class="text-gray-500 text-[10px]">4.1 GB · Q4_K_M</div>
+                <div class="text-white/70 font-medium mb-1">{{ m.name }}</div>
+                <div class="text-gray-500 text-[10px]">{{ m.meta }}</div>
               </div>
-
-              <!-- DeepSeek-R1-14B — Risky -->
-              <div class="glass rounded-xl px-4 py-3.5 text-[11px] font-mono text-gray-400 border border-glass-border hover:border-blue-400/40 transition-colors min-w-[120px]">
-                <div class="flex items-center gap-3 mb-2">
-                  <span class="text-blue-400/60 font-semibold">GGUF</span>
-                  <span class="text-[9px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/20 whitespace-nowrap">Risky</span>
-                </div>
-                <div class="text-white/70 font-medium mb-1.5">DeepSeek-R1-14B</div>
-                <div class="text-gray-500 text-[10px]">8.5 GB · Q4_K_M</div>
-              </div>
-
-              <!-- Qwen-2.5-7B — Compatible -->
-              <div class="glass rounded-xl px-4 py-3.5 text-[11px] font-mono text-gray-400 border border-glass-border hover:border-purple-400/40 transition-colors min-w-[120px]">
-                <div class="flex items-center gap-3 mb-2">
-                  <span class="text-purple-400/60 font-semibold">GGUF</span>
-                  <span class="text-[9px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/20 whitespace-nowrap">Compatible</span>
-                </div>
-                <div class="text-white/70 font-medium mb-1.5">Qwen-2.5-7B</div>
-                <div class="text-gray-500 text-[10px]">4.7 GB · Q4_K_M</div>
-              </div>
-
-              <!-- Kimi-VL-A3B — Compatible -->
-              <div class="glass rounded-xl px-4 py-3.5 text-[11px] font-mono text-gray-400 border border-glass-border hover:border-cyan-400/40 transition-colors min-w-[120px]">
-                <div class="flex items-center gap-3 mb-2">
-                  <span class="text-cyan-400/60 font-semibold">GGUF</span>
-                  <span class="text-[9px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/20 whitespace-nowrap">Compatible</span>
-                </div>
-                <div class="text-white/70 font-medium mb-1.5">Kimi-VL-A3B</div>
-                <div class="text-gray-500 text-[10px]">2.0 GB · Q4_K_M</div>
-              </div>
-
-              <!-- Llama-3.3-70B — Not Compatible -->
-              <div class="glass rounded-xl px-4 py-3.5 text-[11px] font-mono text-gray-400 border border-glass-border hover:border-amber-400/40 transition-colors min-w-[120px]">
-                <div class="flex items-center gap-3 mb-2">
-                  <span class="text-amber-400/60 font-semibold">GGUF</span>
-                  <span class="text-[9px] px-2 py-0.5 rounded-full bg-red-500/15 text-red-400 border border-red-500/20 whitespace-nowrap">Not Compatible</span>
-                </div>
-                <div class="text-white/70 font-medium mb-1.5">Llama-3.3-70B</div>
-                <div class="text-gray-500 text-[10px]">42 GB · Q4_K_M</div>
-              </div>
-
-              <!-- Gemma-3-12B — Risky -->
-              <div class="glass rounded-xl px-4 py-3.5 text-[11px] font-mono text-gray-400 border border-glass-border hover:border-emerald-400/40 transition-colors min-w-[120px]">
-                <div class="flex items-center gap-3 mb-2">
-                  <span class="text-emerald-400/60 font-semibold">GGUF</span>
-                  <span class="text-[9px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/20 whitespace-nowrap">Risky</span>
-                </div>
-                <div class="text-white/70 font-medium mb-1.5">Gemma-3-12B</div>
-                <div class="text-gray-500 text-[10px]">7.3 GB · Q4_K_M</div>
-              </div>
-
+              {%- endfor %}
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1.5 px-5 font-mono text-[10px] text-gray-500">
+              <iconify-icon icon="lucide:link" width="12" class="text-yellow-400/70"></iconify-icon>
+              <span>linked in place from</span>
+              {%- for app in ["LM Studio", "Ollama", "Hugging Face cache", "llama.cpp", "Jan", "GPT4All"] %}
+              <span class="px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-gray-400">{{ app }}</span>
+              {%- endfor %}
             </div>
           </div>
         </div>
         <div class="bento-content">
-          <h3 class="text-lg font-semibold mb-1"><iconify-icon icon="simple-icons:huggingface" width="18" class="text-yellow-400 inline-block align-text-bottom mr-1"></iconify-icon> HuggingFace Built-in</h3>
+          <h3 class="text-lg font-semibold mb-1"><iconify-icon icon="simple-icons:huggingface" width="18" class="text-yellow-400 inline-block align-text-bottom mr-1"></iconify-icon> Models from anywhere</h3>
           <p class="text-gray-400 text-sm leading-relaxed">
-            Browse, search, and download GGUF models from HuggingFace directly inside the app. Run Mistral, DeepSeek, Qwen, Kimi, Llama, Gemma and more, all locally. Automatically filters out models that aren't compatible with your system, so you only see what actually runs on your hardware.
+            Browse and download GGUF models from Hugging Face inside the app, split files and vision projectors included. Already have models from another app? Link them without copying a byte. Every model shows how it fits your memory before you load it.
           </p>
         </div>
       </div>
 
-      <!-- Observability — tall card -->
+      <!-- Chat with tools -->
       <div class="bento-card fade-in stagger-6">
-        <div class="bento-illustration h-56">
-          <div class="relative w-full h-full flex items-center justify-center overflow-hidden">
-            <div class="absolute w-20 h-20 rounded-full bg-cyan-500/10 blur-[30px]"></div>
-            <div class="grid grid-cols-2 gap-2 text-[10px] font-mono">
-              <div class="glass rounded px-2 py-1.5">
-                <div class="text-gray-500">tokens/s</div>
-                <div class="text-cyan-400">42.8</div>
+        <div class="bento-illustration is-tall">
+          <div class="relative w-full h-full flex items-center justify-center overflow-hidden px-5">
+            <div class="absolute w-24 h-24 rounded-full bg-accent/10 blur-[30px]"></div>
+            <div class="relative w-full max-w-[17rem] font-mono text-[10px] space-y-2">
+              <div class="ml-auto w-fit max-w-[85%] rounded-xl rounded-br-sm bg-accent/20 border border-accent/25 px-3 py-1.5 text-gray-200">What's 18% of 2,340?</div>
+              <div class="w-fit flex items-center gap-1.5 rounded-full bg-white/5 border border-white/10 px-2.5 py-1 text-gray-500">
+                <iconify-icon icon="lucide:chevron-right" width="11"></iconify-icon> Reasoning
               </div>
-              <div class="glass rounded px-2 py-1.5">
-                <div class="text-gray-500">latency</div>
-                <div class="text-cyan-400">23ms</div>
+              <div class="w-fit flex items-center gap-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 px-2.5 py-1 text-cyan-300">
+                <iconify-icon icon="lucide:wrench" width="11"></iconify-icon> calculator <span class="text-gray-500">0.18 × 2340</span>
               </div>
-              <div class="glass rounded px-2 py-1.5">
-                <div class="text-gray-500">memory</div>
-                <div class="text-cyan-400">2.1G</div>
-              </div>
-              <div class="glass rounded px-2 py-1.5">
-                <div class="text-gray-500">gpu</div>
-                <div class="text-cyan-400">Metal</div>
-              </div>
-              <div class="glass rounded px-2 py-1.5">
-                <div class="text-gray-500">ctx len</div>
-                <div class="text-cyan-400">4096</div>
-              </div>
-              <div class="glass rounded px-2 py-1.5">
-                <div class="text-gray-500">temp</div>
-                <div class="text-cyan-400">0.7</div>
+              <div class="text-gray-300 text-[11px]">18% of 2,340 is <span class="text-white">421.2</span>.</div>
+              <div class="flex items-center gap-2 rounded-full bg-black/30 border border-white/10 px-3 py-1.5 text-gray-600">
+                <span class="text-accent-light">/</span>skill … <span class="ml-auto w-4 h-4 rounded-full bg-accent/70 flex items-center justify-center"><iconify-icon icon="lucide:arrow-up" width="10" class="text-white"></iconify-icon></span>
               </div>
             </div>
           </div>
         </div>
         <div class="bento-content">
-          <h3 class="text-lg font-semibold mb-2"><iconify-icon icon="lucide:activity" width="18" class="text-cyan-400 inline-block align-text-bottom mr-1"></iconify-icon> Real-time Observability</h3>
-          <p class="text-gray-400 text-sm leading-relaxed mb-3">
-            Monitor tokens/s, memory, latency, and GPU usage as your model runs. All live!
+          <h3 class="text-lg font-semibold mb-2"><iconify-icon icon="lucide:message-square" width="18" class="text-accent-light inline-block align-text-bottom mr-1"></iconify-icon> Chat with tools</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            Streaming chat with saved conversations and collapsible reasoning. Give the model tools from MCP servers, install plugins and skills, and approve what runs.
           </p>
-          <p class="text-gray-500 text-xs leading-relaxed">
-            Whether you're choosing between a 7B and a 14B model, or fine-tuning inference parameters, live observability helps you get the best performance out of every token.
+        </div>
+      </div>
+
+      <!-- Several models at once -->
+      <div class="bento-card fade-in stagger-1">
+        <div class="bento-illustration is-mid">
+          <div class="relative w-full h-full flex flex-col justify-center gap-2 overflow-hidden px-6 font-mono text-[10px]">
+            <div class="absolute w-24 h-24 rounded-full bg-accent/10 blur-[30px]"></div>
+            {%- set running = [
+              { model: "qwen3-coder", state: "generating", speed: "41.2 tok/s", busy: true },
+              { model: "llama-3.2-1b", state: "ready", speed: "96.5 tok/s" },
+              { model: "nomic-embed", state: "ready", speed: "embeddings" }
+            ] -%}
+            {%- for r in running %}
+            <div class="relative rounded-lg px-3 py-2 flex items-center gap-2.5 border {% if r.busy %}border-accent-light/50 bg-accent/15{% else %}border-white/10 bg-white/[0.04]{% endif %}">
+              <span class="live-dot" style="color: {{ '#a78bfa' if r.busy else '#34d399' }}{% if not r.busy %}; animation: none{% endif %}"></span>
+              <span class="text-gray-200 truncate">{{ r.model }}</span>
+              <span class="{{ 'text-accent-light' if r.busy else 'text-gray-500' }}">{{ r.state }}</span>
+              <span class="ml-auto text-gray-400 shrink-0">{{ r.speed }}</span>
+            </div>
+            {%- endfor %}
+          </div>
+        </div>
+        <div class="bento-content">
+          <h3 class="text-lg font-semibold mb-1"><iconify-icon icon="lucide:server" width="18" class="text-accent-light inline-block align-text-bottom mr-1"></iconify-icon> Several models at once</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            Run as many models as fit, side by side. The Instances page shows each one's health, speed and memory, and they can keep serving after you close the app.
+          </p>
+        </div>
+      </div>
+
+      <!-- Fit advisor and benchmarks -->
+      <div class="bento-card fade-in stagger-2">
+        <div class="bento-illustration is-mid">
+          <div class="relative w-full h-full flex flex-col justify-center gap-3.5 overflow-hidden px-6 font-mono text-[10px]">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-gray-300 text-[11px]">qwen3-coder</span>
+                <span class="text-[9px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/20">Fits well</span>
+              </div>
+              <div class="meter"><i style="--w: 92%"></i></div>
+              <div class="mt-1.5 text-gray-500">about 19.6 GB needed of 21.4 GB</div>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <div class="glass rounded-md px-2 py-1.5"><div class="text-gray-500">prefill</div><div class="text-blue-300"><span data-count="1840">1840</span></div></div>
+              <div class="glass rounded-md px-2 py-1.5"><div class="text-gray-500">generate</div><div class="text-blue-300"><span data-count="41.2" data-decimals="1">41.2</span></div></div>
+              <div class="glass rounded-md px-2 py-1.5"><div class="text-gray-500">first tok</div><div class="text-blue-300"><span data-count="1180">1180</span></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="bento-content">
+          <h3 class="text-lg font-semibold mb-1"><iconify-icon icon="lucide:gauge" width="18" class="text-blue-400 inline-block align-text-bottom mr-1"></iconify-icon> Fit advisor &amp; benchmarks</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            See whether a model fits your GPU and memory, with the settings that make it fit and the reasons. Then measure its real speed on your machine.
+          </p>
+        </div>
+      </div>
+
+      <!-- Observability -->
+      <div class="bento-card fade-in stagger-3">
+        <div class="bento-illustration is-mid">
+          <div class="relative w-full h-full flex flex-col justify-center gap-2.5 overflow-hidden px-6">
+            <div class="absolute w-20 h-20 rounded-full bg-cyan-500/10 blur-[30px]"></div>
+            <div class="flex items-end justify-between font-mono">
+              <div>
+                <div class="text-[10px] text-gray-500">tokens/s</div>
+                <div class="text-2xl text-cyan-300 leading-none mt-1" id="spark-value">42.8</div>
+              </div>
+              <div class="flex items-center gap-1.5 text-[10px] text-gray-500"><span class="live-dot" style="color:#22d3ee"></span> live</div>
+            </div>
+            <svg class="spark" id="spark" viewBox="0 0 200 44" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="spark-fill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#22d3ee" stop-opacity="0.28" />
+                  <stop offset="1" stop-color="#22d3ee" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <path class="area" d="M0 30 L200 30 L200 44 L0 44 Z" />
+              <path class="line" d="M0 30 L200 30" />
+            </svg>
+            <div class="grid grid-cols-3 gap-2 text-[10px] font-mono">
+              <div><span class="text-gray-500">latency</span> <span class="text-cyan-400">23ms</span></div>
+              <div><span class="text-gray-500">memory</span> <span class="text-cyan-400">2.1G</span></div>
+              <div><span class="text-gray-500">gpu</span> <span class="text-cyan-400">Metal</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="bento-content">
+          <h3 class="text-lg font-semibold mb-1"><iconify-icon icon="lucide:activity" width="18" class="text-cyan-400 inline-block align-text-bottom mr-1"></iconify-icon> Real-time Observability</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            Tokens per second, latency, memory and GPU, live as your model runs, on a dashboard of glass charts.
           </p>
         </div>
       </div>

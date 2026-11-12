@@ -1,0 +1,38 @@
+<section class="relative overflow-hidden pt-36 md:pt-44 pb-10 px-6 lg:px-16 xl:px-28 2xl:px-40">
+  <div class="absolute inset-0 pointer-events-none">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[420px] rounded-full bg-accent/10 blur-[120px]"></div>
+  </div>
+
+  <div class="text-center relative z-10">
+    <span class="eyebrow fade-in"><iconify-icon icon="lucide:code" width="12"></iconify-icon> For developers</span>
+    <h1 class="text-4xl md:text-6xl font-bold mt-6 mb-6 fade-in stagger-1">Serve it. Debug it. Measure it.</h1>
+    <p class="text-gray-400 max-w-3xl mx-auto mb-10 fade-in stagger-2">
+      Every model OrionPod runs is a local server with an OpenAI- and Anthropic-compatible API. Drive it from a terminal, put your coding agent on it, and see exactly what the model was sent and what it said.
+    </p>
+
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 fade-in stagger-3">
+      <a href="{{ downloads.macos.url }}"
+        data-os-download
+        class="px-8 py-3 bg-accent hover:bg-accent-light text-white font-medium rounded-full transition-all hover:scale-105 glow whitespace-nowrap"
+        onclick="gtag('event', 'download_developers', { event_category: 'download', event_label: this.dataset.os || 'macos' });">
+        <span data-os-label>Download for macOS</span>
+      </a>
+      <a href="#cli" class="hero-cmd" aria-label="See the command line tool">
+        <span class="text-accent-light">$</span>
+        <span><span data-typed='["orionpod serve --model qwen3-coder","orionpod launch claude","orionpod run llama-3.2-1b","orionpod gateway","orionpod ps"]'>orionpod serve --model qwen3-coder</span><span class="caret"></span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+{# Section links: stay in view while the page scrolls #}
+<nav class="subnav" aria-label="On this page">
+  <div class="subnav-track">
+    <a href="#instances" class="nav-item">Instances</a>
+    <a href="#cli" class="nav-item">Command line</a>
+    <a href="#agents" class="nav-item">Agents &amp; API</a>
+    <a href="#inspector" class="nav-item">Inspector</a>
+    <a href="#lab" class="nav-item">Model lab</a>
+    <a href="#orion-core" class="nav-item">orion-core</a>
+  </div>
+</nav>

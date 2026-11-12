@@ -1,0 +1,33 @@
+<section id="developers" class="py-20 px-6 lg:px-16 xl:px-28 2xl:px-40">
+  <div class="glass spot rounded-2xl p-6 md:p-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] gap-8 lg:gap-12 items-center fade-in">
+    <div>
+      <span class="eyebrow"><iconify-icon icon="lucide:code" width="12"></iconify-icon> For developers</span>
+      <h2 class="text-2xl md:text-3xl font-bold mt-5 mb-4">More than a chat window</h2>
+      <p class="text-gray-400 text-sm leading-relaxed mb-7">
+        Every model is also a local API server. Drive it from a terminal, run your coding agent on it and see exactly what it did.
+      </p>
+      <a href="/developers/"
+        class="inline-flex items-center gap-2 text-sm px-6 py-2.5 whitespace-nowrap bg-accent/20 border border-accent/30 text-accent-light hover:bg-accent/30 hover:border-accent/50 rounded-full transition-all hover:scale-105">
+        Developer tools <iconify-icon icon="lucide:arrow-right" width="14"></iconify-icon>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      {%- set links = [
+        { href: "/developers/#cli", icon: "lucide:terminal", title: "Command line", text: "Pull, run and serve models with orionpod" },
+        { href: "/developers/#instances", icon: "lucide:waypoints", title: "Instances and gateway", text: "Every model on its own port, or all behind one" },
+        { href: "/developers/#agents", icon: "lucide:plug", title: "OpenAI and Anthropic API", text: "Claude Code, Codex and your own code" },
+        { href: "/developers/#inspector", icon: "lucide:scan-search", title: "Request inspector", text: "What the model was sent, token by token" }
+      ] -%}
+      {%- for link in links %}
+      <a href="{{ link.href }}" class="tile group flex items-start gap-3 !p-4">
+        <iconify-icon icon="{{ link.icon }}" width="18" class="text-accent-light mt-0.5 shrink-0"></iconify-icon>
+        <span class="min-w-0">
+          <span class="flex items-center gap-2 text-sm font-semibold text-white">{{ link.title }} <iconify-icon icon="lucide:arrow-up-right" width="13" class="text-gray-600 group-hover:text-accent-light transition-colors"></iconify-icon></span>
+          <span class="block text-gray-400 text-xs leading-relaxed mt-1">{{ link.text }}</span>
+        </span>
+      </a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

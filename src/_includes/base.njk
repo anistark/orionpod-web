@@ -12,7 +12,7 @@
 
     <!-- SEO -->
     <meta name="description" content="{{ pageDescription }}" />
-    <meta name="keywords" content="OrionPod, local AI, run AI locally, GGUF, LLM, desktop AI, private AI, offline AI, macOS AI, Apple Silicon, Metal GPU, Rust, lightweight AI runtime, Mistral, DeepSeek, Qwen, Llama, Gemma, HuggingFace" />
+    <meta name="keywords" content="OrionPod, local AI, run AI locally, local LLM, GGUF, llama.cpp, MLX, OpenAI-compatible API, Anthropic-compatible API, local model server, Claude Code local model, Codex local model, private AI, offline AI, macOS, Windows, Linux, Apple Silicon, Metal, Vulkan, quantize GGUF, HuggingFace" />
     <meta name="author" content="Anirudha (Ani)" />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#7c3aed" />
@@ -64,7 +64,7 @@
           "url": "{{ site.url }}",
           "description": "{{ site.description }}",
           "applicationCategory": "DeveloperApplication",
-          "operatingSystem": "macOS 10.15+",
+          "operatingSystem": "macOS 10.15+, Windows 10+, Linux",
           "softwareVersion": "{{ latestRelease.version }}",
           "offers": {
             "@type": "Offer",
@@ -80,16 +80,18 @@
           },
           "downloadUrl": "{{ latestRelease.assets[0].url }}",
           "featureList": [
-            "Run AI models locally without cloud dependencies",
-            "100% private — no telemetry, no analytics, no API keys",
-            "GPU accelerated via Metal (Apple Silicon) and CUDA (NVIDIA)",
-            "Built-in HuggingFace model browser with hardware compatibility filtering",
-            "Supports GGUF-format models including Mistral, DeepSeek, Qwen, Kimi, Llama, Gemma",
-            "Real-time observability: tokens/s, memory, latency, GPU usage",
-            "Lightweight ~30 MB app built with Rust and Metal — 17x smaller than LM Studio",
-            "Starts in under 2 seconds, uses less than 50 MB RAM idle"
+            "Run GGUF models locally with a bundled llama.cpp engine, and MLX models on Apple Silicon",
+            "Desktop app and a command line tool (orionpod) for macOS, Windows and Linux",
+            "Run several models at once, each as its own instance on its own port, with a gateway that routes by model",
+            "OpenAI- and Anthropic-compatible API with tool calling, JSON-schema output, vision input and streaming",
+            "Run Claude Code, Codex and OpenCode on a local model with one command",
+            "Request inspector, Prometheus metrics, OpenTelemetry traces and live logs for every instance",
+            "GPU accelerated with Metal on macOS and Vulkan on Windows and Linux",
+            "Built-in Hugging Face model browser, and models linked in place from LM Studio, Ollama, Jan and GPT4All",
+            "Fit advisor, benchmarks and an agent compatibility check for every model",
+            "No account and no telemetry, with a network ledger of every outbound connection"
           ],
-          "softwareRequirements": "macOS 10.15 (Catalina) or later. Apple Silicon (M1/M2/M3/M4) recommended. 8 GB RAM minimum for 7B models.",
+          "softwareRequirements": "macOS 10.15 (Catalina) or later, Windows 10 or 11 (x64), or Linux (x64, glibc 2.35+). Apple Silicon recommended on Mac. A Vulkan-capable GPU driver for GPU acceleration on Windows and Linux. 8 GB RAM minimum for 7B models.",
           "programmingLanguage": "Rust"
         },
         {
@@ -101,52 +103,35 @@
         {
           "@type": "FAQPage",
           "mainEntity": [
+            {%- for item in faq | faqFor(faqSet) %}
             {
               "@type": "Question",
-              "name": "What models can I run with OrionPod?",
+              "name": {{ item.question | dump | safe }},
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "OrionPod supports GGUF-format models. You can browse and download them directly from HuggingFace inside the app. Popular models like Mistral, DeepSeek, Qwen, Kimi, Llama, and Gemma all work. The app automatically filters out models that won't run on your hardware."
+                "text": {{ item.answer | plainText | dump | safe }}
               }
-            },
-            {
-              "@type": "Question",
-              "name": "Is OrionPod really 100% private?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Yes. OrionPod runs entirely on your machine. There's no telemetry, no analytics, no cloud calls, no API keys. Your prompts and model outputs never leave your device."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "What hardware do I need for OrionPod?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "macOS 10.15 (Catalina) or later. Apple Silicon (M1/M2/M3/M4) is recommended for Metal GPU acceleration, but Intel Macs work too. For 7B models, 8 GB of RAM is a comfortable minimum; larger models need more."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Is OrionPod free?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Yes, OrionPod is free and open source. No subscriptions, no paywalls, no premium tiers."
-              }
-            }
+            }{% if not loop.last %},{% endif %}
+            {%- endfor %}
           ]
         }
       ]
     }
     </script>
   </head>
-  <body class="gradient-bg min-h-screen antialiased">
+  <body class="gradient-bg min-h-screen antialiased {{ bodyClass }}">
     <!-- Video background — loops, muted, no controls -->
     <video class="video-bg" autoplay loop muted playsinline poster="/assets/background.webp">
       <source src="/assets/background.mp4" type="video/mp4" />
     </video>
     <div class="video-overlay"></div>
 
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
     {{ content | safe }}
+    <script>
+      window.ORIONPOD_DOWNLOADS = {{ downloads | dump | safe }};
+    </script>
     <script src="/js/main.js"></script>
   </body>
 </html>

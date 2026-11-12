@@ -1,0 +1,133 @@
+<section id="agents" class="py-32 px-6 lg:px-16 xl:px-28 2xl:px-40">
+  <div class="w-full">
+    <div class="text-center mb-16">
+      <span class="eyebrow fade-in"><iconify-icon icon="lucide:plug" width="12"></iconify-icon> Agents &amp; API</span>
+      <h2 class="text-3xl md:text-4xl font-bold mt-5 mb-4 fade-in stagger-1">Works with the tools you already use</h2>
+      <p class="text-gray-400 max-w-2xl mx-auto fade-in stagger-2">
+        Every instance speaks the OpenAI and Anthropic APIs. Change one base URL and your coding agent, SDK or script runs on a model on your machine.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
+
+      {# Coding agents #}
+      <div class="glass spot rounded-2xl p-6 md:p-8 fade-in stagger-2">
+        <h3 class="text-lg font-semibold mb-1">Coding agents on local models</h3>
+        <p class="text-gray-400 text-sm leading-relaxed mb-6">One command starts the agent wired to a local instance, and starts one sized for agents if none is running.</p>
+
+        <div class="space-y-3">
+          {%- set agents = [
+            { name: "Claude Code", cmd: "orionpod launch claude", icon: "lucide:bot" },
+            { name: "Codex", cmd: "orionpod launch codex", icon: "lucide:code" },
+            { name: "OpenCode", cmd: "orionpod launch opencode", icon: "lucide:square-terminal" }
+          ] -%}
+          {%- for a in agents %}
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+            <div class="flex items-center gap-2.5 sm:w-44 shrink-0 text-sm text-gray-200 whitespace-nowrap">
+              <iconify-icon icon="{{ a.icon }}" width="17" class="text-accent-light"></iconify-icon> {{ a.name }}
+            </div>
+            <div class="cmd-line flex-1 min-w-0">
+              <span><span class="text-accent-light">$</span> {{ a.cmd }}</span>
+              <button class="copy-btn" data-copy="{{ a.cmd }}" aria-label="Copy the command"><iconify-icon icon="lucide:copy" width="13"></iconify-icon></button>
+            </div>
+          </div>
+          {%- endfor %}
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-white/5">
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <h4 class="text-sm font-semibold">Is this model up to it?</h4>
+            <code>orionpod check</code>
+          </div>
+          <div class="grid grid-cols-2 gap-x-4 gap-y-2 font-mono text-[11px] text-gray-400" id="check-grid">
+            {%- for c in ["Chat", "Streaming", "Tool call", "Tool result round trip", "JSON schema output", "Anthropic Messages + tools", "OpenAI Responses", "Long-context recall"] %}
+            <div class="flex items-center gap-2 fade-in" style="transition-delay: {{ loop.index0 * 0.09 }}s">
+              <iconify-icon icon="lucide:circle-check" width="13" class="text-emerald-400 shrink-0"></iconify-icon>
+              <span class="truncate">{{ c }}</span>
+            </div>
+            {%- endfor %}
+          </div>
+          <p class="text-gray-500 text-xs leading-relaxed mt-4">Eight checks tell you whether a model can do agent work before you hand it your repo. Results show as a badge on the model.</p>
+        </div>
+      </div>
+
+      {# Code samples #}
+      <div class="term flex flex-col fade-in stagger-3" data-tabs>
+        <div class="term-bar flex-wrap !gap-1" role="tablist" aria-label="Code samples">
+          <button class="tab-btn" role="tab" data-tab="python" aria-selected="true">Python</button>
+          <button class="tab-btn" role="tab" data-tab="curl" aria-selected="false">curl</button>
+          <button class="tab-btn" role="tab" data-tab="anthropic" aria-selected="false">Anthropic</button>
+          <button class="tab-btn" role="tab" data-tab="gateway" aria-selected="false">Gateway</button>
+          <button class="copy-btn ml-auto" data-copy-panel aria-label="Copy the code" title="Copy"><iconify-icon icon="lucide:copy" width="14"></iconify-icon></button>
+        </div>
+
+        <pre class="code flex-1" data-panel="python"><span class="k">from</span> openai <span class="k">import</span> OpenAI
+
+client = OpenAI(
+    base_url=<span class="s">"http://127.0.0.1:8420/v1"</span>,
+    api_key=<span class="s">"unused"</span>,
+)
+
+reply = client.chat.completions.create(
+    model=<span class="s">"llama-3.2-1b"</span>,
+    messages=[{<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: <span class="s">"Hello!"</span>}],
+)
+<span class="k">print</span>(reply.choices[<span class="n">0</span>].message.content)</pre>
+
+        <pre class="code flex-1" data-panel="curl" hidden>curl http://127.0.0.1:8420/v1/chat/completions \
+  -H <span class="s">"Content-Type: application/json"</span> \
+  -d <span class="s">'{
+    "model": "llama-3.2-1b",
+    "messages": [{"role": "user", "content": "Hello!"}],
+    "stream": true
+  }'</span></pre>
+
+        <pre class="code flex-1" data-panel="anthropic" hidden><span class="k">from</span> anthropic <span class="k">import</span> Anthropic
+
+client = Anthropic(
+    base_url=<span class="s">"http://127.0.0.1:8420"</span>,
+    api_key=<span class="s">"unused"</span>,
+)
+
+message = client.messages.create(
+    model=<span class="s">"llama-3.2-1b"</span>,
+    max_tokens=<span class="n">256</span>,
+    messages=[{<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: <span class="s">"Hello!"</span>}],
+)
+<span class="k">print</span>(message.content[<span class="n">0</span>].text)</pre>
+
+        <pre class="code flex-1" data-panel="gateway" hidden><span class="c"># One port for every model: the gateway picks the instance</span>
+<span class="c"># from the request's model and starts it if it isn't running.</span>
+client = OpenAI(
+    base_url=<span class="s">"http://127.0.0.1:8400/v1"</span>,
+    api_key=<span class="s">"unused"</span>,
+)
+
+client.chat.completions.create(model=<span class="s">"qwen3-coder"</span>, messages=messages)
+client.chat.completions.create(model=<span class="s">"llama-3.2-1b"</span>, messages=messages)</pre>
+      </div>
+    </div>
+
+    {# Endpoints #}
+    <div class="marquee mt-10 fade-in stagger-2" aria-label="Supported endpoints">
+      <div class="marquee-track">
+        {%- set endpoints = [
+          ["POST", "/v1/chat/completions"], ["POST", "/v1/responses"], ["POST", "/v1/messages"],
+          ["POST", "/v1/completions"], ["POST", "/v1/embeddings"], ["POST", "/v1/rerank"],
+          ["POST", "/v1/messages/count_tokens"], ["GET", "/v1/models"], ["GET", "/metrics"]
+        ] -%}
+        {%- for copy in range(0, 2) %}
+        {%- for e in endpoints %}
+        <span class="endpoint"{% if copy == 1 %} aria-hidden="true"{% endif %}><b>{{ e[0] }}</b>{{ e[1] }}</span>
+        {%- endfor %}
+        {%- endfor %}
+      </div>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 mt-8 text-xs text-gray-400 fade-in stagger-3">
+      {%- for cap in ["Tool calling", "JSON-schema output", "Vision input", "Streaming", "Parallel requests", "Prompt caching across turns"] %}
+      <span class="flex items-center gap-2"><iconify-icon icon="lucide:check" width="13" class="text-accent-light"></iconify-icon> {{ cap }}</span>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

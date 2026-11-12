@@ -1,0 +1,158 @@
+{%- set nextBadge %}{% if next.pending %}<span class="next-badge">Next release</span>{% endif %}{% endset -%}
+<section id="lab" class="py-32 px-6 lg:px-16 xl:px-28 2xl:px-40">
+  <div class="w-full">
+    <div class="text-center mb-16">
+      <span class="eyebrow fade-in"><iconify-icon icon="lucide:flask-conical" width="12"></iconify-icon> Model lab {{ nextBadge | safe }}</span>
+      <h2 class="text-3xl md:text-4xl font-bold mt-5 mb-4 fade-in stagger-1">Change it. Measure it. Compare it.</h2>
+      <p class="text-gray-400 max-w-2xl mx-auto fade-in stagger-2">
+        Make a smaller quant of a model, measure what it cost and put the results side by side, all with llama.cpp's own tools. On macOS first.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] gap-5 items-stretch">
+
+      {# Jobs #}
+      <div class="glass spot rounded-2xl p-5 md:p-7 flex flex-col fade-in stagger-2">
+        <div class="flex items-center justify-between mb-5">
+          <h3 class="text-lg font-semibold">Jobs</h3>
+          <span class="font-mono text-[10px] text-gray-500">one at a time, in order</span>
+        </div>
+
+        <div class="space-y-3 font-mono text-[11px]" id="jobs">
+          <div class="rounded-xl border border-accent/30 bg-accent/[0.08] p-3.5">
+            <div class="flex items-center gap-2.5 mb-2.5">
+              <span class="live-dot" style="color:#a78bfa"></span>
+              <span class="text-white">quantize</span>
+              <span class="text-gray-400 truncate">qwen3-f16 → Q4_K_M</span>
+              <span class="ml-auto text-accent-light">Running</span>
+            </div>
+            <div class="meter live" id="job-meter"><i style="--w: 38%"></i></div>
+            <div class="flex justify-between mt-2 text-[10px] text-gray-500">
+              <span><span id="job-done">129</span> / 339 tensors</span>
+              <span>then compares with the source</span>
+            </div>
+          </div>
+          <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3.5 flex items-center gap-2.5">
+            <iconify-icon icon="lucide:clock" width="13" class="text-amber-400 shrink-0"></iconify-icon>
+            <span class="text-white">sensitivity</span>
+            <span class="text-gray-400 truncate">qwen3-f16 · notes.txt</span>
+            <span class="ml-auto text-amber-400">Queued</span>
+          </div>
+          <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3.5 flex items-center gap-2.5">
+            <iconify-icon icon="lucide:circle-check" width="13" class="text-emerald-400 shrink-0"></iconify-icon>
+            <span class="text-white">perplexity</span>
+            <span class="text-gray-400 truncate">qwen3-q8 · notes.txt</span>
+            <span class="ml-auto text-emerald-400">6.41</span>
+          </div>
+        </div>
+
+        <div class="cmd-line mt-5">
+          <span><span class="text-accent-light">$</span> orionpod jobs quantize qwen3-f16 Q4_K_M --compare notes.txt</span>
+          <button class="copy-btn" data-copy="orionpod jobs quantize qwen3-f16 Q4_K_M --compare notes.txt" aria-label="Copy the command"><iconify-icon icon="lucide:copy" width="13"></iconify-icon></button>
+        </div>
+
+        <p class="text-gray-400 text-xs leading-relaxed mt-5">
+          Jobs check the model fits in memory and on disk first, show their progress, wait their turn and keep running if you close the app. Start them from the Jobs page or any terminal.
+        </p>
+      </div>
+
+      {# Compare #}
+      <div class="glass spot rounded-2xl p-5 md:p-7 flex flex-col fade-in stagger-3" data-tabs>
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <h3 class="text-lg font-semibold">Compare</h3>
+          <div class="flex gap-1" role="tablist" aria-label="Compare views">
+            <button class="tab-btn" role="tab" data-tab="table" aria-selected="true">Side by side</button>
+            <button class="tab-btn" role="tab" data-tab="sensitivity" aria-selected="false">Sensitivity</button>
+            <button class="tab-btn" role="tab" data-tab="gguf" aria-selected="false">GGUF</button>
+          </div>
+        </div>
+
+        <div data-panel="table" class="overflow-x-auto">
+          <table class="cmp">
+            <thead>
+              <tr><th></th><th>qwen3-f16</th><th>qwen3-q8</th><th>qwen3-q4</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Size</td><td>15.2 GB</td><td>8.1 GB</td><td class="best">4.7 GB</td></tr>
+              <tr><td>Bits per weight</td><td>16.00</td><td>8.50</td><td>4.92</td></tr>
+              <tr><td>Generate</td><td>18.4 tok/s</td><td>31.0 tok/s</td><td class="best">44.6 tok/s</td></tr>
+              <tr><td>Perplexity</td><td class="best">6.38</td><td>6.41</td><td>6.59</td></tr>
+              <tr><td>KL divergence</td><td>base</td><td class="best">0.0021</td><td>0.0312</td></tr>
+              <tr><td>Same top token</td><td>base</td><td class="best">99.1%</td><td>94.6%</td></tr>
+              <tr><td>Agent checks</td><td>8 / 8</td><td>8 / 8</td><td>7 / 8</td></tr>
+            </tbody>
+          </table>
+          <p class="text-gray-400 text-xs leading-relaxed mt-5">
+            Each model's report card, side by side, with the best value in every row marked. Charts follow speed, perplexity and drift across engine updates, and it all exports as Markdown or JSON.
+          </p>
+        </div>
+
+        <div data-panel="sensitivity" hidden>
+          <div class="panel-label mb-4">KL divergence when one tensor group drops to Q2_K</div>
+          <div class="space-y-2.5">
+            {%- set groups = [["ffn_down", 100, "0.184"], ["attn_v", 66, "0.121"], ["attn_q", 35, "0.064"], ["ffn_up", 28, "0.052"], ["attn_k", 10, "0.019"], ["token_embd", 6, "0.011"]] -%}
+            {%- for g in groups %}
+            <div class="bar-row">
+              <span class="text-gray-300">{{ g[0] }}</span>
+              <div class="meter"><i style="--w: {{ g[1] }}%; transition-delay: {{ loop.index0 * 0.07 }}s"></i></div>
+              <span class="text-right">{{ g[2] }}</span>
+            </div>
+            {%- endfor %}
+          </div>
+          <p class="text-gray-400 text-xs leading-relaxed mt-5">
+            A sensitivity sweep lowers one group of tensors at a time, keeps the rest byte for byte and measures what it costs, so you know where a model can least afford to lose precision.
+          </p>
+        </div>
+
+        <div data-panel="gguf" hidden>
+          <div class="font-mono text-[11px] divide-y divide-white/5">
+            {%- set keys = [
+              ["general.architecture", "qwen3"],
+              ["general.file_type", "Q4_K_M"],
+              ["qwen3.context_length", "262144"],
+              ["tokenizer.ggml.eos_token_id", "151645"],
+              ["tokenizer.chat_template", "jinja · 2.1 KB"]
+            ] -%}
+            {%- for k in keys %}
+            <div class="flex items-center justify-between gap-4 py-2">
+              <span class="text-gray-500 truncate">{{ k[0] }}</span>
+              <span class="text-gray-200 shrink-0 flex items-center gap-2">{{ k[1] }}{% if loop.last %} <span class="px-1.5 py-0.5 rounded bg-accent/20 text-accent-light text-[9px]">Edit</span>{% endif %}</span>
+            </div>
+            {%- endfor %}
+            <div class="flex items-center justify-between gap-4 py-2 text-gray-500">
+              <span>339 tensors</span><span>4.92 bits per weight</span>
+            </div>
+          </div>
+          <p class="text-gray-400 text-xs leading-relaxed mt-5">
+            The GGUF inspector shows all of a file's metadata, every tensor with its type and size, the tokenizer and how two files differ. Edit a chat template or any key into a new model.
+          </p>
+        </div>
+
+        <p class="mt-auto pt-5 font-mono text-[10px] text-gray-600">Example data.</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-5">
+      <div class="tile fade-in stagger-1">
+        <iconify-icon icon="lucide:shrink" width="20" class="text-accent-light"></iconify-icon>
+        <h3 class="text-sm font-semibold mt-3 mb-1.5">Quantize</h3>
+        <p class="text-gray-400 text-xs leading-relaxed">From Q8_0 down to IQ1_S, with an importance matrix from your own text if you like. The quant is saved as a new model that remembers what it was made from.</p>
+      </div>
+      <div class="tile fade-in stagger-2">
+        <iconify-icon icon="lucide:ruler" width="20" class="text-cyan-400"></iconify-icon>
+        <h3 class="text-sm font-semibold mt-3 mb-1.5">Measure</h3>
+        <p class="text-gray-400 text-xs leading-relaxed">Perplexity on your own text, and KL divergence to see how far a quant drifts from its base model, token by token.</p>
+      </div>
+      <div class="tile fade-in stagger-3">
+        <iconify-icon icon="lucide:file-search" width="20" class="text-emerald-400"></iconify-icon>
+        <h3 class="text-sm font-semibold mt-3 mb-1.5">Inspect and edit</h3>
+        <p class="text-gray-400 text-xs leading-relaxed">Read any GGUF file's header, diff two files and fix a model's metadata without touching its weights.</p>
+      </div>
+      <div class="tile fade-in stagger-4">
+        <iconify-icon icon="lucide:sliders-vertical" width="20" class="text-amber-400"></iconify-icon>
+        <h3 class="text-sm font-semibold mt-3 mb-1.5">Adapters, live</h3>
+        <p class="text-gray-400 text-xs leading-relaxed">Load LoRA adapters and control vectors with an instance, and change an adapter's scale while it runs.</p>
+      </div>
+    </div>
+  </div>
+</section>

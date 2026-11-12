@@ -139,22 +139,18 @@ description: Download the latest version of OrionPod for macOS, Windows and Linu
       {%- endfor -%}
     </div>
 
-    {# System requirements (macOS only for now) #}
-    <div data-os-only="macos" class="glass rounded-2xl p-6 md:p-8 mt-12 fade-in">
-      <h3 class="text-lg font-semibold mb-5">System Requirements</h3>
-      <ul class="space-y-3 text-gray-400 text-sm">
-        <li class="flex items-center gap-3">
-          <span class="text-accent-light">✓</span> macOS 10.15 (Catalina) or later
-        </li>
-        <li class="flex items-center gap-3">
-          <span class="text-accent-light">✓</span> Apple Silicon (M-series) recommended for Metal GPU acceleration
-        </li>
-        <li class="flex items-center gap-3">
-          <span class="text-accent-light">✓</span> 8 GB RAM minimum for 7B models
-        </li>
-      </ul>
-      <div class="mt-6 pt-5 border-t border-white/5">
-        <p class="text-xs text-gray-500">Open the DMG → drag OrionPod to Applications → launch. That's it.</p>
+    {# System requirements #}
+    <div class="glass rounded-2xl p-6 md:p-8 mt-12 fade-in">
+      <h3 class="text-lg font-semibold mb-6">System Requirements</h3>
+      {% include "requirements.njk" %}
+      <div data-os-only="macos" class="mt-5 pt-5 border-t border-white/5">
+        <p class="text-xs text-gray-500">Open the DMG → drag OrionPod to Applications → launch. If macOS says it can't be opened, <a href="/#faq" class="text-accent-light hover:underline">here's what to do</a>.</p>
+      </div>
+      <div data-os-only="windows" class="mt-5 pt-5 border-t border-white/5" style="display: none">
+        <p class="text-xs text-gray-500">Run the installer. WebView2 is installed automatically if it's missing.</p>
+      </div>
+      <div data-os-only="linux" class="mt-5 pt-5 border-t border-white/5" style="display: none">
+        <p class="text-xs text-gray-500">The AppImage runs as is: make it executable and open it. The <code>.deb</code> and <code>.rpm</code> packages install with your package manager.</p>
       </div>
     </div>
 

@@ -1,30 +1,42 @@
 <section id="download" class="py-32 px-6 lg:px-16 xl:px-28 2xl:px-40">
   <div class="w-full">
     <h2 class="text-3xl md:text-4xl font-bold text-center mb-4 fade-in">Get Started</h2>
-    <p class="text-gray-500 text-center mb-16 fade-in stagger-1">Up and running in seconds</p>
+    <p class="text-gray-500 text-center mb-16 fade-in stagger-1">Up and running in a minute</p>
 
-    <div class="glass rounded-2xl p-8 md:p-12 fade-in stagger-2">
-      <h3 class="text-lg font-semibold mb-6">System Requirements</h3>
-      <ul class="space-y-3 text-gray-400 text-sm mb-10">
-        <li class="flex items-center gap-3">
-          <span class="text-accent-light">✓</span> macOS 10.15 (Catalina) or later
-        </li>
-        <li class="flex items-center gap-3">
-          <span class="text-accent-light">✓</span> Apple Silicon (M-series) recommended for Metal GPU acceleration
-        </li>
-      </ul>
-
-      <h3 class="text-lg font-semibold mb-6">Install</h3>
-      <div class="flex flex-col items-start gap-3">
-        <a href="{{ latestRelease.assets[0].url }}"
-          id="download-dmg"
-          class="px-8 py-3 bg-accent hover:bg-accent-light text-white font-medium rounded-full transition-all hover:scale-105 glow inline-flex items-center gap-2"
-          onclick="gtag('event', 'download_dmg', { event_category: 'download', event_label: 'DMG' });">
-          <iconify-icon icon="lucide:download" width="20"></iconify-icon>
-          Download DMG
-        </a>
-        <span class="text-gray-500 text-sm">Open the DMG → drag OrionPod to Applications → launch.</span>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="glass spot rounded-2xl p-6 md:p-8 flex flex-col fade-in stagger-1">
+        <span class="font-mono text-xs text-accent-light mb-4">01</span>
+        <h3 class="text-lg font-semibold mb-2">Download</h3>
+        <p class="text-gray-400 text-sm leading-relaxed mb-6">Free, for macOS, Windows and Linux. Open it and you're in. No account to make.</p>
+        <div class="mt-auto flex flex-col items-start gap-3">
+          <a href="{{ downloads.macos.url }}"
+            id="download-dmg"
+            data-os-download
+            class="px-6 py-2.5 bg-accent hover:bg-accent-light text-white text-sm font-medium rounded-full transition-all hover:scale-105 glow inline-flex items-center gap-2"
+            onclick="gtag('event', 'download_get_started', { event_category: 'download', event_label: this.dataset.os || 'macos' });">
+            <iconify-icon icon="lucide:download" width="18"></iconify-icon>
+            <span data-os-label>Download for macOS</span>
+          </a>
+          <a href="/download/" class="text-xs text-gray-500 hover:text-white transition-colors">All downloads and release notes →</a>
+        </div>
       </div>
+
+      <div class="glass spot rounded-2xl p-6 md:p-8 flex flex-col fade-in stagger-2">
+        <span class="font-mono text-xs text-accent-light mb-4">02</span>
+        <h3 class="text-lg font-semibold mb-2">Get a model</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">Pick one in the app's Hugging Face browser, which shows what fits your machine. Already have models from LM Studio or Ollama? Link them in place.</p>
+      </div>
+
+      <div class="glass spot rounded-2xl p-6 md:p-8 flex flex-col fade-in stagger-3">
+        <span class="font-mono text-xs text-accent-light mb-4">03</span>
+        <h3 class="text-lg font-semibold mb-2">Start chatting</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">Load the model and talk to it. Everything runs on your machine, online or off. Want it in your other tools too? See the <a href="/developers/" class="text-accent-light hover:underline">developer tools</a>.</p>
+      </div>
+    </div>
+
+    <div class="glass rounded-2xl p-6 md:p-8 mt-5 fade-in stagger-2">
+      <h3 class="text-lg font-semibold mb-6">System Requirements</h3>
+      {% include "requirements.njk" %}
     </div>
   </div>
 </section>
