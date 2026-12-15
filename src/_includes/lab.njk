@@ -99,8 +99,12 @@
             </div>
             {%- endfor %}
           </div>
+          <div class="cmd-line mt-5">
+            <span><span class="text-accent-light">$</span> orionpod jobs quantize qwen3-f16 Q3_K_M --sensitivity &lt;job&gt; --keep 2</span>
+            <button class="copy-btn" data-copy="orionpod jobs quantize qwen3-f16 Q3_K_M --sensitivity &lt;job&gt; --keep 2" aria-label="Copy the command"><iconify-icon icon="lucide:copy" width="13"></iconify-icon></button>
+          </div>
           <p class="text-gray-400 text-xs leading-relaxed mt-5">
-            A sensitivity sweep lowers one group of tensors at a time, keeps the rest byte for byte and measures what it costs, so you know where a model can least afford to lose precision.
+            A sensitivity sweep lowers one group of tensors at a time, keeps the rest byte for byte and measures what it costs, so you know where a model can least afford to lose precision. Then make a quant that keeps the costliest groups at Q8_0 while the rest go lower.
           </p>
         </div>
 
@@ -136,7 +140,7 @@
       <div class="tile fade-in stagger-1">
         <iconify-icon icon="lucide:shrink" width="20" class="text-accent-light"></iconify-icon>
         <h3 class="text-sm font-semibold mt-3 mb-1.5">Quantize</h3>
-        <p class="text-gray-400 text-xs leading-relaxed">From Q8_0 down to IQ1_S, with an importance matrix from your own text if you like. The quant is saved as a new model that remembers what it was made from.</p>
+        <p class="text-gray-400 text-xs leading-relaxed">From Q8_0 down to IQ1_S, guided by an importance matrix from your own text and a sweep of which tensors to keep precise. Saved as a new model that knows its source.</p>
       </div>
       <div class="tile fade-in stagger-2">
         <iconify-icon icon="lucide:ruler" width="20" class="text-cyan-400"></iconify-icon>
