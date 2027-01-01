@@ -7,5 +7,7 @@ permalink: /api/latest.json
   "stable": {{ latestRelease.stable }},
   "date": "{{ latestRelease.date }}",
   "notes": "{{ latestRelease.notes }}",
-  "download_url": "{{ latestRelease.assets[0].url }}"
+  "download_url": "{{ latestRelease.assets[0].url }}",
+  "downloads": {{ (latestRelease.downloads or {}) | dump | safe }},
+  "sha256": {{ (latestRelease.sha256 or {}) | dump | safe }}
 }
